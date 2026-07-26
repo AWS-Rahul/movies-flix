@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Movie - MovieFlix{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <form class="movie-form" method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-title">
+            <p class="eyebrow">Admin Studio</p>
+            <h1>Upload Movie</h1>
+        </div>
+
+        <div class="form-grid">
+            <label>Title
+                <input type="text" name="title" value="{{ movie.title or '' }}" maxlength="160" required>
+            </label>
+            <label>Genre
+                <input type="text" name="genre" value="{{ movie.genre or '' }}" maxlength="80" placeholder="Action, Sci-Fi" required>
+            </label>
+            <label>Year
+                <input type="number" name="year" value="{{ movie.year or '' }}" min="1888" max="2100" required>
+            </label>
+            <label>Duration
+                <input type="text" name="duration" value="{{ movie.duration or '' }}" maxlength="40" placeholder="2h 12m" required>
+            </label>
+            <label>Director
+                <input type="text" name="director" value="{{ movie.director or '' }}" maxlength="120" required>
+            </label>
+            <label>Rating
+                <input type="number" name="rating" value="{{ movie.rating or '' }}" min="0" max="10" step="0.1" required>
+            </label>
+        </div>
+
+        <label>Cast
+            <textarea name="cast" rows="3" required>{{ movie.cast or '' }}</textarea>
+        </label>
+
+        <label>Description
+            <textarea name="description" rows="6" required>{{ movie.description or '' }}</textarea>
+        </label>
+
+        <div class="form-grid">
+            <label>Poster Image
+                <input type="file" name="poster" accept=".png,.jpg,.jpeg,.webp" required>
+            </label>
+            <label>Movie Video
+                <input type="file" name="video" accept=".mp4,.webm,.ogg,.mov" required>
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn ghost" href="{{ url_for('index') }}">Cancel</a>
+            <button type="submit">Upload Movie</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

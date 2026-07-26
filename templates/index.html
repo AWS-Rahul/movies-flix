@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}MovieFlix - Stream Movies{% endblock %}
+
+{% block content %}
+<section class="hero" style="background-image: linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.58) 42%, rgba(0,0,0,.18)), url('{% if hero_movie %}{{ url_for('static', filename='uploads/images/' ~ hero_movie.poster) }}{% else %}{{ url_for('static', filename='uploads/images/banner.jpg') }}{% endif %}');">
+    <div class="hero-content">
+        <p class="eyebrow">Unlimited cinema at home</p>
+        <h1>{% if hero_movie %}{{ hero_movie.title }}{% else %}MovieFlix Originals{% endif %}</h1>
+        <p class="hero-copy">
+            {% if hero_movie %}
+                {{ hero_movie.description }}
+            {% else %}
+                Build, manage, and stream your own premium movie library with a sharp Netflix-inspired experience.
+            {% endif %}
+        </p>
+        <div class="hero-actions">
+            {% if hero_movie %}
+                <a class="btn primary" href="{{ url_for('watch', movie_id=hero_movie.id) }}">Play Now</a>
+            {% elif current_user and current_user.is_admin %}
+                <a class="btn primary" href="{{ url_for('upload') }}">Upload First Movie</a>
+            {% else %}
+                <a class="btn primary" href="{{ url_for('register') }}">Start Watching</a>
+            {% endif %}
+            <a class="btn ghost" href="#latest">Explore Library</a>
+        </div>
+    </div>
+</section>
+
+<section class="search-band">
+    <form class="search-form" action="{{ url_for('index') }}" method="get" data-search-form>
+        <input type="search" name="q" value="{{ query or '' }}" placeholder="Search by title, genre, director, or cast" autocomplete="off" data-search-input>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+{% if query %}
+<section class="content-section">
+    <div class="section-heading">
+        <h2>Search Results</h2>
+        <span>{{ movies|length }} found for "{{ query }}"</span>
+    </div>
+    {% if movies %}
+        <div class="movie-grid">
+            {% for movie in movies %}
+                {% include "_movie_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No movies found</h3>
+            <p>Try another title, genre, actor, or director.</p>
+        </div>
+    {% endif %}
+</section>
+{% endif %}
+
+<section class="content-section" id="latest">
+    <div class="section-heading">
+        <h2>Latest Movies</h2>
+        {% if current_user and current_user.is_admin %}
+            <a href="{{ url_for('upload') }}">Add Movie</a>
+        {% endif %}
+    </div>
+    {% if latest_movies %}
+        <div class="movie-row">
+            {% for movie in latest_movies %}
+                {% include "_movie_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Your theater is ready</h3>
+            <p>Log in as admin with admin@gmail.com and upload the first movie.</p>
+        </div>
+    {% endif %}
+</section>
+
+<section class="content-section">
+    <div class="section-heading">
+        <h2>Top Rated</h2>
+        <span>Critic-friendly picks</span>
+    </div>
+    <div class="movie-row">
+        {% for movie in top_rated %}
+            {% include "_movie_card.html" %}
+        {% else %}
+            <div class="empty-inline">Top rated movies will appear here.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-heading">
+        <h2>Action Movies</h2>
+        <span>High-energy stories</span>
+    </div>
+    <div class="movie-row">
+        {% for movie in action_movies %}
+            {% include "_movie_card.html" %}
+        {% else %}
+            <div class="empty-inline">Action movies will appear here.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-heading">
+        <h2>Sci-Fi Movies</h2>
+        <span>Future-facing cinema</span>
+    </div>
+    <div class="movie-row">
+        {% for movie in scifi_movies %}
+            {% include "_movie_card.html" %}
+        {% else %}
+            <div class="empty-inline">Sci-Fi movies will appear here.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

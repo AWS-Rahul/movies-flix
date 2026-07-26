@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MovieFlix is a Netflix-inspired Flask movie streaming application.">
+    <title>{% block title %}MovieFlix{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar" data-navbar>
+        <a class="brand" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='uploads/images/logo.png') }}" alt="MovieFlix logo">
+            <span>MovieFlix</span>
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" data-nav-links>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            {% if current_user and current_user.is_admin %}
+                <a href="{{ url_for('upload') }}">Upload</a>
+            {% endif %}
+            {% if current_user %}
+                <span class="nav-user">{{ current_user.username }}</span>
+                <a class="nav-pill" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a class="nav-pill" href="{{ url_for('register') }}">Join Now</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div>
+            <strong>MovieFlix</strong>
+            <p>Premium streaming management built with Flask, SQLAlchemy, and pure CSS.</p>
+        </div>
+        <div class="footer-links">
+            <a href="{{ url_for('index') }}">Browse</a>
+            <a href="{{ url_for('about') }}">About</a>
+            {% if current_user and current_user.is_admin %}
+                <a href="{{ url_for('upload') }}">Admin</a>
+            {% endif %}
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,159 @@
+.watch-hero {
+    display: grid;
+    grid-template-columns: minmax(220px, 32vw) 1fr;
+    gap: clamp(18px, 3vw, 32px);
+    padding: 112px clamp(18px, 5vw, 72px) 32px;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(229, 9, 20, 0.18), transparent 24%),
+        linear-gradient(180deg, #151515, #070707 78%);
+}
+
+.poster-pane img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.54);
+}
+
+.player-pane {
+    min-width: 0;
+}
+
+.player-pane video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+.watch-details {
+    padding: 24px clamp(18px, 5vw, 72px) 18px;
+}
+
+.details-main {
+    width: min(1080px, 100%);
+}
+
+.title-line {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.title-line h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1.05;
+}
+
+.rating {
+    flex: 0 0 auto;
+    border: 1px solid rgba(229, 9, 20, 0.55);
+    border-radius: 6px;
+    background: rgba(229, 9, 20, 0.12);
+    color: #fff;
+    padding: 10px 12px;
+    font-weight: 900;
+}
+
+.meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.meta-line span {
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 999px;
+    background: #151515;
+    color: #dedede;
+    padding: 7px 12px;
+    font-weight: 700;
+}
+
+.description {
+    max-width: 920px;
+    color: #e2e2e2;
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+.credit-list {
+    display: grid;
+    gap: 14px;
+    max-width: 920px;
+    margin: 24px 0 0;
+}
+
+.credit-list div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 14px;
+}
+
+.credit-list dt {
+    color: #858585;
+    font-weight: 800;
+}
+
+.credit-list dd {
+    margin: 0;
+    color: #f3f3f3;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.admin-actions .danger {
+    border-radius: 6px;
+    background: #3b1114;
+}
+
+.admin-actions .danger:hover {
+    background: #7a1118;
+}
+
+@media (max-width: 900px) {
+    .watch-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .poster-pane {
+        width: min(320px, 74vw);
+    }
+}
+
+@media (max-width: 560px) {
+    .title-line,
+    .admin-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-actions,
+    .admin-actions form,
+    .admin-actions .btn,
+    .admin-actions button {
+        width: 100%;
+    }
+
+    .credit-list div {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}

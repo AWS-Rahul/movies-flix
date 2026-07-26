@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} - MovieFlix{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/watch.css') }}">{% endblock %}
+
+{% block content %}
+<section class="watch-hero">
+    <div class="poster-pane">
+        <img src="{{ url_for('static', filename='uploads/images/' ~ movie.poster) }}" alt="{{ movie.title }} poster">
+    </div>
+    <div class="player-pane">
+        <video controls preload="metadata" poster="{{ url_for('static', filename='uploads/images/' ~ movie.poster) }}">
+            <source src="{{ url_for('static', filename='uploads/videos/' ~ movie.video) }}">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</section>
+
+<section class="watch-details">
+    <div class="details-main">
+        <div class="title-line">
+            <div>
+                <p class="eyebrow">Now Streaming</p>
+                <h1>{{ movie.title }}</h1>
+            </div>
+            <span class="rating">{{ "%.1f"|format(movie.rating) }}/10</span>
+        </div>
+        <div class="meta-line">
+            <span>{{ movie.year }}</span>
+            <span>{{ movie.duration }}</span>
+            <span>{{ movie.genre }}</span>
+        </div>
+        <p class="description">{{ movie.description }}</p>
+        <dl class="credit-list">
+            <div>
+                <dt>Director</dt>
+                <dd>{{ movie.director }}</dd>
+            </div>
+            <div>
+                <dt>Cast</dt>
+                <dd>{{ movie.cast }}</dd>
+            </div>
+        </dl>
+
+        {% if current_user and current_user.is_admin %}
+            <div class="admin-actions">
+                <a class="btn primary" href="{{ url_for('edit', movie_id=movie.id) }}">Edit Movie</a>
+                <form method="post" action="{{ url_for('delete', movie_id=movie.id) }}" data-confirm="Delete {{ movie.title }} permanently?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="danger">Delete Movie</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-heading">
+        <h2>Related Movies</h2>
+        <span>{{ movie.genre }}</span>
+    </div>
+    <div class="movie-row">
+        {% for movie in related_movies %}
+            {% include "_movie_card.html" %}
+        {% else %}
+            <div class="empty-inline">More related movies will appear here.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

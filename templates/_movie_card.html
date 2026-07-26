@@ -1,0 +1,9 @@
+<article class="movie-card" data-animate>
+    <a href="{{ url_for('watch', movie_id=movie.id) }}" aria-label="Watch {{ movie.title }}">
+        <img src="{{ url_for('static', filename='uploads/images/' ~ movie.poster) }}" alt="{{ movie.title }} poster">
+        <div class="movie-card-overlay">
+            <strong>{{ movie.title }}</strong>
+            <span>{{ movie.year }} • {{ movie.genre }} • {{ "%.1f"|format(movie.rating) }}</span>
+        </div>
+    </a>
+</article>

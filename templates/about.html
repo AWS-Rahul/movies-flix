@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}About - MovieFlix{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+    <div>
+        <p class="eyebrow">About MovieFlix</p>
+        <h1>A polished streaming platform for curated movie libraries.</h1>
+        <p>MovieFlix combines an immersive viewer experience with practical administrator tools for uploading, editing, organizing, and presenting movies.</p>
+    </div>
+</section>
+
+<section class="about-grid">
+    <article>
+        <h2>Built For Viewers</h2>
+        <p>Fast search, responsive browsing, cinematic artwork, and focused watch pages make the library feel premium across desktop, tablet, and mobile screens.</p>
+    </article>
+    <article>
+        <h2>Built For Admins</h2>
+        <p>Administrators can securely upload posters and videos, revise metadata, and remove titles while regular users stay in a clean streaming workflow.</p>
+    </article>
+    <article>
+        <h2>Built For Deployment</h2>
+        <p>The application uses Flask, SQLAlchemy, SQLite, Jinja2, Werkzeug password hashing, and an Elastic Beanstalk-friendly application entry point.</p>
+    </article>
+</section>
+
+<section class="about-band">
+    <h2>Streaming, without the clutter.</h2>
+    <p>MovieFlix keeps the interface dark, expressive, and direct so the movies remain the center of attention.</p>
+</section>
+{% endblock %}

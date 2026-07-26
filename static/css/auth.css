@@ -1,0 +1,159 @@
+.auth-page,
+.form-page {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    place-items: center;
+    padding: 118px clamp(18px, 5vw, 72px) 56px;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.92)),
+        url("../uploads/images/banner.jpg") center/cover fixed;
+}
+
+.auth-panel,
+.movie-form {
+    width: min(460px, 100%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 8px;
+    background: rgba(12, 12, 12, 0.92);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+}
+
+.auth-panel {
+    padding: 34px;
+}
+
+.auth-panel h1,
+.movie-form h1 {
+    margin: 0 0 24px;
+    font-size: 2rem;
+}
+
+.auth-panel label,
+.movie-form label {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    color: #eeeeee;
+    font-weight: 700;
+}
+
+.auth-panel input,
+.movie-form input,
+.movie-form textarea {
+    min-height: 48px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.auth-panel button,
+.movie-form button {
+    width: 100%;
+    margin-top: 24px;
+    border-radius: 6px;
+}
+
+.auth-panel p {
+    margin: 22px 0 0;
+    color: #bdbdbd;
+}
+
+.auth-panel a {
+    color: #fff;
+    font-weight: 800;
+}
+
+.auth-panel a:hover {
+    color: var(--accent);
+}
+
+.movie-form {
+    width: min(980px, 100%);
+    padding: 32px;
+}
+
+.form-title {
+    margin-bottom: 8px;
+}
+
+.form-title h1 {
+    margin-bottom: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 26px;
+}
+
+.form-actions .btn,
+.form-actions button {
+    width: auto;
+    min-width: 148px;
+    margin-top: 0;
+}
+
+.edit-preview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 6px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.edit-preview img {
+    width: 76px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.edit-preview strong,
+.edit-preview span {
+    display: block;
+}
+
+.edit-preview span {
+    margin-top: 6px;
+    color: #bdbdbd;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #2a2a2a;
+    color: #fff;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .auth-panel,
+    .movie-form {
+        padding: 24px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn,
+    .form-actions button {
+        width: 100%;
+    }
+}
